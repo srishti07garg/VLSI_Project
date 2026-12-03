@@ -1,0 +1,143 @@
+* Part-II Q4(b) : average power over 10 cycles, Baseline direct 8-bit CLA, built from complete.cir
+* Tclk = 1224.83 ps (fclk = 0.8164 GHz); identical vectors in all three files
+* Pavg = VDD/T * integral(I_VDD) = -VDD * avg(i(Vdd)) over [t_start, t_start+10*Tclk]
+* vectors (A,B,Cin): (00,00,0), (FF,00,0), (FF,00,1), (5A,A5,0), (FF,01,0), (37,C9,1), (80,80,0), (0F,F1,1), (AA,55,1), (6C,3B,0), (FF,00,1), (12,ED,0)
+.include TSMC_180nm.txt
+.option scale=0.09u
+.param SUPPLY=1.8
+.global gnd vdd
+Vdd vdd gnd 'SUPPLY'
+.include SIMD8_complete.sub
+
+Xb A0 A1 A2 A3 A4 A5 A6 A7 B0 B1 B2 B3 B4 B5 B6 B7 Cin clk
++ Q0_b Q1_b Q2_b Q3_b Q4_b Q5_b Q6_b Q7_b Cout0_b Cout_b C0_b s0_b s1_b s2_b s3_b s4_b s5_b s6_b s7_b C4_0_b C8_b BASE8_SYS
+Vclk clk gnd PULSE(0 'SUPPLY' 1.0n 50p 50p 0.56241n 1.22483n)
+VA0 A0 gnd PWL(0 0.0 1.6124n 0.0 1.6624n 1.8 4.0621n 1.8 4.1121n 0.0 5.2869n 0.0 5.3369n 1.8 7.7366n 1.8 7.7866n 0.0 8.9614n 0.0 9.0114n 1.8 10.1862n 1.8 10.2362n 0.0 12.6359n 0.0 12.6859n 1.8 13.8607n 1.8 13.9107n 0.0)
+VA1 A1 gnd PWL(0 0.0 1.6124n 0.0 1.6624n 1.8 7.7366n 1.8 7.7866n 0.0 8.9614n 0.0 9.0114n 1.8 11.4111n 1.8 11.4611n 0.0 12.6359n 0.0 12.6859n 1.8)
+VA2 A2 gnd PWL(0 0.0 1.6124n 0.0 1.6624n 1.8 4.0621n 1.8 4.1121n 0.0 5.2869n 0.0 5.3369n 1.8 7.7366n 1.8 7.7866n 0.0 8.9614n 0.0 9.0114n 1.8 10.1862n 1.8 10.2362n 0.0 11.4111n 0.0 11.4611n 1.8 13.8607n 1.8 13.9107n 0.0)
+VA3 A3 gnd PWL(0 0.0 1.6124n 0.0 1.6624n 1.8 6.5117n 1.8 6.5617n 0.0 8.9614n 0.0 9.0114n 1.8 13.8607n 1.8 13.9107n 0.0)
+VA4 A4 gnd PWL(0 0.0 1.6124n 0.0 1.6624n 1.8 7.7366n 1.8 7.7866n 0.0 12.6359n 0.0 12.6859n 1.8)
+VA5 A5 gnd PWL(0 0.0 1.6124n 0.0 1.6624n 1.8 4.0621n 1.8 4.1121n 0.0 5.2869n 0.0 5.3369n 1.8 7.7366n 1.8 7.7866n 0.0 10.1862n 0.0 10.2362n 1.8 13.8607n 1.8 13.9107n 0.0)
+VA6 A6 gnd PWL(0 0.0 1.6124n 0.0 1.6624n 1.8 6.5117n 1.8 6.5617n 0.0 11.4111n 0.0 11.4611n 1.8 13.8607n 1.8 13.9107n 0.0)
+VA7 A7 gnd PWL(0 0.0 1.6124n 0.0 1.6624n 1.8 4.0621n 1.8 4.1121n 0.0 5.2869n 0.0 5.3369n 1.8 6.5117n 1.8 6.5617n 0.0 7.7366n 0.0 7.7866n 1.8 8.9614n 1.8 9.0114n 0.0 10.1862n 0.0 10.2362n 1.8 11.4111n 1.8 11.4611n 0.0 12.6359n 0.0 12.6859n 1.8 13.8607n 1.8 13.9107n 0.0)
+VB0 B0 gnd PWL(0 0.0 4.0621n 0.0 4.1121n 1.8 7.7366n 1.8 7.7866n 0.0 8.9614n 0.0 9.0114n 1.8 12.6359n 1.8 12.6859n 0.0 13.8607n 0.0 13.9107n 1.8)
+VB1 B1 gnd PWL(0 0.0 11.4111n 0.0 11.4611n 1.8 12.6359n 1.8 12.6859n 0.0)
+VB2 B2 gnd PWL(0 0.0 4.0621n 0.0 4.1121n 1.8 5.2869n 1.8 5.3369n 0.0 10.1862n 0.0 10.2362n 1.8 11.4111n 1.8 11.4611n 0.0 13.8607n 0.0 13.9107n 1.8)
+VB3 B3 gnd PWL(0 0.0 6.5117n 0.0 6.5617n 1.8 7.7366n 1.8 7.7866n 0.0 11.4111n 0.0 11.4611n 1.8 12.6359n 1.8 12.6859n 0.0 13.8607n 0.0 13.9107n 1.8)
+VB4 B4 gnd PWL(0 0.0 8.9614n 0.0 9.0114n 1.8 12.6359n 1.8 12.6859n 0.0)
+VB5 B5 gnd PWL(0 0.0 4.0621n 0.0 4.1121n 1.8 5.2869n 1.8 5.3369n 0.0 8.9614n 0.0 9.0114n 1.8 10.1862n 1.8 10.2362n 0.0 11.4111n 0.0 11.4611n 1.8 12.6359n 1.8 12.6859n 0.0 13.8607n 0.0 13.9107n 1.8)
+VB6 B6 gnd PWL(0 0.0 6.5117n 0.0 6.5617n 1.8 7.7366n 1.8 7.7866n 0.0 8.9614n 0.0 9.0114n 1.8 11.4111n 1.8 11.4611n 0.0 13.8607n 0.0 13.9107n 1.8)
+VB7 B7 gnd PWL(0 0.0 4.0621n 0.0 4.1121n 1.8 5.2869n 1.8 5.3369n 0.0 6.5117n 0.0 6.5617n 1.8 10.1862n 1.8 10.2362n 0.0 13.8607n 0.0 13.9107n 1.8)
+VCin Cin gnd PWL(0 0.0 2.8372n 0.0 2.8872n 1.8 4.0621n 1.8 4.1121n 0.0 6.5117n 0.0 6.5617n 1.8 7.7366n 1.8 7.7866n 0.0 8.9614n 0.0 9.0114n 1.8 11.4111n 1.8 11.4611n 0.0 12.6359n 0.0 12.6859n 1.8 13.8607n 1.8 13.9107n 0.0)
+.tran 1p 16.4329n
+.meas tran iavg AVG i(Vdd) FROM=3.4497n TO=15.6980n
+.meas tran pavg param='-SUPPLY*iavg'
+.meas tran Q0_b_v2 FIND v(Q0_b) AT=5.2869n
+.meas tran Q1_b_v2 FIND v(Q1_b) AT=5.2869n
+.meas tran Q2_b_v2 FIND v(Q2_b) AT=5.2869n
+.meas tran Q3_b_v2 FIND v(Q3_b) AT=5.2869n
+.meas tran Q4_b_v2 FIND v(Q4_b) AT=5.2869n
+.meas tran Q5_b_v2 FIND v(Q5_b) AT=5.2869n
+.meas tran Q6_b_v2 FIND v(Q6_b) AT=5.2869n
+.meas tran Q7_b_v2 FIND v(Q7_b) AT=5.2869n
+.meas tran Cout_b_v2 FIND v(Cout_b) AT=5.2869n
+.meas tran Cout0_b_v2 FIND v(Cout0_b) AT=5.2869n
+.meas tran Q0_b_v3 FIND v(Q0_b) AT=6.5117n
+.meas tran Q1_b_v3 FIND v(Q1_b) AT=6.5117n
+.meas tran Q2_b_v3 FIND v(Q2_b) AT=6.5117n
+.meas tran Q3_b_v3 FIND v(Q3_b) AT=6.5117n
+.meas tran Q4_b_v3 FIND v(Q4_b) AT=6.5117n
+.meas tran Q5_b_v3 FIND v(Q5_b) AT=6.5117n
+.meas tran Q6_b_v3 FIND v(Q6_b) AT=6.5117n
+.meas tran Q7_b_v3 FIND v(Q7_b) AT=6.5117n
+.meas tran Cout_b_v3 FIND v(Cout_b) AT=6.5117n
+.meas tran Cout0_b_v3 FIND v(Cout0_b) AT=6.5117n
+.meas tran Q0_b_v4 FIND v(Q0_b) AT=7.7366n
+.meas tran Q1_b_v4 FIND v(Q1_b) AT=7.7366n
+.meas tran Q2_b_v4 FIND v(Q2_b) AT=7.7366n
+.meas tran Q3_b_v4 FIND v(Q3_b) AT=7.7366n
+.meas tran Q4_b_v4 FIND v(Q4_b) AT=7.7366n
+.meas tran Q5_b_v4 FIND v(Q5_b) AT=7.7366n
+.meas tran Q6_b_v4 FIND v(Q6_b) AT=7.7366n
+.meas tran Q7_b_v4 FIND v(Q7_b) AT=7.7366n
+.meas tran Cout_b_v4 FIND v(Cout_b) AT=7.7366n
+.meas tran Cout0_b_v4 FIND v(Cout0_b) AT=7.7366n
+.meas tran Q0_b_v5 FIND v(Q0_b) AT=8.9614n
+.meas tran Q1_b_v5 FIND v(Q1_b) AT=8.9614n
+.meas tran Q2_b_v5 FIND v(Q2_b) AT=8.9614n
+.meas tran Q3_b_v5 FIND v(Q3_b) AT=8.9614n
+.meas tran Q4_b_v5 FIND v(Q4_b) AT=8.9614n
+.meas tran Q5_b_v5 FIND v(Q5_b) AT=8.9614n
+.meas tran Q6_b_v5 FIND v(Q6_b) AT=8.9614n
+.meas tran Q7_b_v5 FIND v(Q7_b) AT=8.9614n
+.meas tran Cout_b_v5 FIND v(Cout_b) AT=8.9614n
+.meas tran Cout0_b_v5 FIND v(Cout0_b) AT=8.9614n
+.meas tran Q0_b_v6 FIND v(Q0_b) AT=10.1862n
+.meas tran Q1_b_v6 FIND v(Q1_b) AT=10.1862n
+.meas tran Q2_b_v6 FIND v(Q2_b) AT=10.1862n
+.meas tran Q3_b_v6 FIND v(Q3_b) AT=10.1862n
+.meas tran Q4_b_v6 FIND v(Q4_b) AT=10.1862n
+.meas tran Q5_b_v6 FIND v(Q5_b) AT=10.1862n
+.meas tran Q6_b_v6 FIND v(Q6_b) AT=10.1862n
+.meas tran Q7_b_v6 FIND v(Q7_b) AT=10.1862n
+.meas tran Cout_b_v6 FIND v(Cout_b) AT=10.1862n
+.meas tran Cout0_b_v6 FIND v(Cout0_b) AT=10.1862n
+.meas tran Q0_b_v7 FIND v(Q0_b) AT=11.4111n
+.meas tran Q1_b_v7 FIND v(Q1_b) AT=11.4111n
+.meas tran Q2_b_v7 FIND v(Q2_b) AT=11.4111n
+.meas tran Q3_b_v7 FIND v(Q3_b) AT=11.4111n
+.meas tran Q4_b_v7 FIND v(Q4_b) AT=11.4111n
+.meas tran Q5_b_v7 FIND v(Q5_b) AT=11.4111n
+.meas tran Q6_b_v7 FIND v(Q6_b) AT=11.4111n
+.meas tran Q7_b_v7 FIND v(Q7_b) AT=11.4111n
+.meas tran Cout_b_v7 FIND v(Cout_b) AT=11.4111n
+.meas tran Cout0_b_v7 FIND v(Cout0_b) AT=11.4111n
+.meas tran Q0_b_v8 FIND v(Q0_b) AT=12.6359n
+.meas tran Q1_b_v8 FIND v(Q1_b) AT=12.6359n
+.meas tran Q2_b_v8 FIND v(Q2_b) AT=12.6359n
+.meas tran Q3_b_v8 FIND v(Q3_b) AT=12.6359n
+.meas tran Q4_b_v8 FIND v(Q4_b) AT=12.6359n
+.meas tran Q5_b_v8 FIND v(Q5_b) AT=12.6359n
+.meas tran Q6_b_v8 FIND v(Q6_b) AT=12.6359n
+.meas tran Q7_b_v8 FIND v(Q7_b) AT=12.6359n
+.meas tran Cout_b_v8 FIND v(Cout_b) AT=12.6359n
+.meas tran Cout0_b_v8 FIND v(Cout0_b) AT=12.6359n
+.meas tran Q0_b_v9 FIND v(Q0_b) AT=13.8607n
+.meas tran Q1_b_v9 FIND v(Q1_b) AT=13.8607n
+.meas tran Q2_b_v9 FIND v(Q2_b) AT=13.8607n
+.meas tran Q3_b_v9 FIND v(Q3_b) AT=13.8607n
+.meas tran Q4_b_v9 FIND v(Q4_b) AT=13.8607n
+.meas tran Q5_b_v9 FIND v(Q5_b) AT=13.8607n
+.meas tran Q6_b_v9 FIND v(Q6_b) AT=13.8607n
+.meas tran Q7_b_v9 FIND v(Q7_b) AT=13.8607n
+.meas tran Cout_b_v9 FIND v(Cout_b) AT=13.8607n
+.meas tran Cout0_b_v9 FIND v(Cout0_b) AT=13.8607n
+.meas tran Q0_b_v10 FIND v(Q0_b) AT=15.0855n
+.meas tran Q1_b_v10 FIND v(Q1_b) AT=15.0855n
+.meas tran Q2_b_v10 FIND v(Q2_b) AT=15.0855n
+.meas tran Q3_b_v10 FIND v(Q3_b) AT=15.0855n
+.meas tran Q4_b_v10 FIND v(Q4_b) AT=15.0855n
+.meas tran Q5_b_v10 FIND v(Q5_b) AT=15.0855n
+.meas tran Q6_b_v10 FIND v(Q6_b) AT=15.0855n
+.meas tran Q7_b_v10 FIND v(Q7_b) AT=15.0855n
+.meas tran Cout_b_v10 FIND v(Cout_b) AT=15.0855n
+.meas tran Cout0_b_v10 FIND v(Cout0_b) AT=15.0855n
+.meas tran Q0_b_v11 FIND v(Q0_b) AT=16.3104n
+.meas tran Q1_b_v11 FIND v(Q1_b) AT=16.3104n
+.meas tran Q2_b_v11 FIND v(Q2_b) AT=16.3104n
+.meas tran Q3_b_v11 FIND v(Q3_b) AT=16.3104n
+.meas tran Q4_b_v11 FIND v(Q4_b) AT=16.3104n
+.meas tran Q5_b_v11 FIND v(Q5_b) AT=16.3104n
+.meas tran Q6_b_v11 FIND v(Q6_b) AT=16.3104n
+.meas tran Q7_b_v11 FIND v(Q7_b) AT=16.3104n
+.meas tran Cout_b_v11 FIND v(Cout_b) AT=16.3104n
+.meas tran Cout0_b_v11 FIND v(Cout0_b) AT=16.3104n
+.control
+set color0=white
+set color1=black
+set xbrushwidth=2
+run
+set curplottitle="VedantPahariya-2023112012-PartII-Q4b-supply-current-b-formula"
+plot -i(Vdd)*1000
+.endc
+.end

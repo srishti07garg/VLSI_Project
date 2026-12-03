@@ -1,0 +1,46 @@
+* Part-II Q2 : carry-gating cell  Cg = C4 . SIMD_MODE'   (INV + NAND2 + INV, static CMOS)
+* Pre-layout schematic (CARRYGATE) and MAGIC-extracted layout (CARRYGATE_PL) driven by the
+* same inputs. Each output drives 3 x (20L/10L) inverters, roughly the gate load that the
+* C0 input of a CLA presents (C0 -> inverter, AND gate of C2 logic, XOR of S0).
+* Truth table check:  MODE=0 -> Cg follows C4 ;  MODE=1 -> Cg = 0
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param scalen=0.5
+.param scalep=0.5
+.global gnd vdd
+Vdd vdd gnd 'SUPPLY'
+.include cla4_schematic.sub
+.include carrygate_postlayout.sub
+
+XPRE  C4 MODE Cg_pre  CARRYGATE
+XPOST C4 MODE Cg_post vdd CARRYGATE_PL
+XL1 Cg_pre LOADINV
+XL2 Cg_pre LOADINV
+XL3 Cg_pre LOADINV
+XL4 Cg_post LOADINV
+XL5 Cg_post LOADINV
+XL6 Cg_post LOADINV
+
+* C4 : 2 ns period pulses ; MODE : 0 for 0-8 ns, 1 for 8-16 ns
+VC4   C4   gnd PULSE(0 'SUPPLY' 0.5n 50p 50p 0.95n 2n)
+VMODE MODE gnd PWL(0 0 8n 0 8.05n 'SUPPLY')
+.tran 1p 16n
+
+.meas tran tplh_pre  TRIG v(C4) VAL='SUPPLY/2' RISE=2 TARG v(Cg_pre)  VAL='SUPPLY/2' RISE=2
+.meas tran tphl_pre  TRIG v(C4) VAL='SUPPLY/2' FALL=2 TARG v(Cg_pre)  VAL='SUPPLY/2' FALL=2
+.meas tran tplh_post TRIG v(C4) VAL='SUPPLY/2' RISE=2 TARG v(Cg_post) VAL='SUPPLY/2' RISE=2
+.meas tran tphl_post TRIG v(C4) VAL='SUPPLY/2' FALL=2 TARG v(Cg_post) VAL='SUPPLY/2' FALL=2
+.meas tran tpd_pre  param='(tplh_pre+tphl_pre)/2'
+.meas tran tpd_post param='(tplh_post+tphl_post)/2'
+.meas tran Cg_post_max_in_mode1 MAX v(Cg_post) FROM=9n TO=16n
+
+.control
+set color0=white
+set color1=black
+set xbrushwidth=2
+run
+set curplottitle="VedantPahariya-2023112012-PartII-Q2-carry-gating-cell"
+plot v(MODE)+8 v(C4)+6 v(Cg_pre)+3 v(Cg_post)
+.endc
+.end

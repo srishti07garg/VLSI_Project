@@ -1,0 +1,210 @@
+* Part-II Q1 : SIMD-reconfigurable 8-bit adder, PRE-LAYOUT functional verification
+* CLA0 (bits 3..0) -> carry-gating cell -> CLA1 (bits 7..4); all outputs drive 20L/10L inverters
+* A new (A, B, Cin, SIMD_MODE) vector every 5 ns; each pair repeats a vector in both modes.
+* vectors: (0F,01,0,0), (0F,01,0,1), (FF,00,1,0), (FF,00,1,1), (7A,95,0,0), (7A,95,0,1), (88,88,1,0), (88,88,1,1), (3C,5A,1,0), (3C,5A,1,1), (FE,01,1,0), (FE,01,1,1), (00,00,0,0), (99,66,0,1)
+.include TSMC_180nm.txt
+.param SUPPLY=1.8
+.param LAMBDA=0.09u
+.param scalen=0.5
+.param scalep=0.5
+.global gnd vdd
+Vdd vdd gnd 'SUPPLY'
+.include cla4_schematic.sub
+
+* ---------------- SIMD-reconfigurable 8-bit adder ----------------
+XCLA0 A0 A1 A2 A3 B0 B1 B2 B3 Cin S0 S1 S2 S3 C4_0 CLA4
+XGATE C4_0 SIMD_MODE C0_1 CARRYGATE
+XCLA1 A4 A5 A6 A7 B4 B5 B6 B7 C0_1 S4 S5 S6 S7 C8 CLA4
+* ---------------- baseline direct 8-bit CLA (reference) ----------------
+XBCLA0 A0 A1 A2 A3 B0 B1 B2 B3 Cin bS0 bS1 bS2 bS3 bC4 CLA4
+XBCLA1 A4 A5 A6 A7 B4 B5 B6 B7 bC4 bS4 bS5 bS6 bS7 bC8 CLA4
+* ---------------- 20L/10L output loads ----------------
+XL_S0 S0 LOADINV
+XL_S1 S1 LOADINV
+XL_S2 S2 LOADINV
+XL_S3 S3 LOADINV
+XL_S4 S4 LOADINV
+XL_S5 S5 LOADINV
+XL_S6 S6 LOADINV
+XL_S7 S7 LOADINV
+XL_C8 C8 LOADINV
+XL_C4_0 C4_0 LOADINV
+XL_bS0 bS0 LOADINV
+XL_bS1 bS1 LOADINV
+XL_bS2 bS2 LOADINV
+XL_bS3 bS3 LOADINV
+XL_bS4 bS4 LOADINV
+XL_bS5 bS5 LOADINV
+XL_bS6 bS6 LOADINV
+XL_bS7 bS7 LOADINV
+XL_bC8 bC8 LOADINV
+* ---------------- stimulus ----------------
+VA0 A0 gnd PWL(0 1.8 20.0n 1.8 20.05n 0.0 65.0n 0.0 65.05n 1.8)
+VA1 A1 gnd PWL(0 1.8 30.0n 1.8 30.05n 0.0 50.0n 0.0 50.05n 1.8 60.0n 1.8 60.05n 0.0)
+VA2 A2 gnd PWL(0 1.8 20.0n 1.8 20.05n 0.0 40.0n 0.0 40.05n 1.8 60.0n 1.8 60.05n 0.0)
+VA3 A3 gnd PWL(0 1.8 60.0n 1.8 60.05n 0.0 65.0n 0.0 65.05n 1.8)
+VA4 A4 gnd PWL(0 0.0 10.0n 0.0 10.05n 1.8 30.0n 1.8 30.05n 0.0 40.0n 0.0 40.05n 1.8 60.0n 1.8 60.05n 0.0 65.0n 0.0 65.05n 1.8)
+VA5 A5 gnd PWL(0 0.0 10.0n 0.0 10.05n 1.8 30.0n 1.8 30.05n 0.0 40.0n 0.0 40.05n 1.8 60.0n 1.8 60.05n 0.0)
+VA6 A6 gnd PWL(0 0.0 10.0n 0.0 10.05n 1.8 30.0n 1.8 30.05n 0.0 50.0n 0.0 50.05n 1.8 60.0n 1.8 60.05n 0.0)
+VA7 A7 gnd PWL(0 0.0 10.0n 0.0 10.05n 1.8 20.0n 1.8 20.05n 0.0 30.0n 0.0 30.05n 1.8 40.0n 1.8 40.05n 0.0 50.0n 0.0 50.05n 1.8 60.0n 1.8 60.05n 0.0 65.0n 0.0 65.05n 1.8)
+VB0 B0 gnd PWL(0 1.8 10.0n 1.8 10.05n 0.0 20.0n 0.0 20.05n 1.8 30.0n 1.8 30.05n 0.0 50.0n 0.0 50.05n 1.8 60.0n 1.8 60.05n 0.0)
+VB1 B1 gnd PWL(0 0.0 40.0n 0.0 40.05n 1.8 50.0n 1.8 50.05n 0.0 65.0n 0.0 65.05n 1.8)
+VB2 B2 gnd PWL(0 0.0 20.0n 0.0 20.05n 1.8 30.0n 1.8 30.05n 0.0 65.0n 0.0 65.05n 1.8)
+VB3 B3 gnd PWL(0 0.0 30.0n 0.0 30.05n 1.8 50.0n 1.8 50.05n 0.0)
+VB4 B4 gnd PWL(0 0.0 20.0n 0.0 20.05n 1.8 30.0n 1.8 30.05n 0.0 40.0n 0.0 40.05n 1.8 50.0n 1.8 50.05n 0.0)
+VB5 B5 gnd PWL(0 0.0 65.0n 0.0 65.05n 1.8)
+VB6 B6 gnd PWL(0 0.0 40.0n 0.0 40.05n 1.8 50.0n 1.8 50.05n 0.0 65.0n 0.0 65.05n 1.8)
+VB7 B7 gnd PWL(0 0.0 20.0n 0.0 20.05n 1.8 40.0n 1.8 40.05n 0.0)
+VCin Cin gnd PWL(0 0.0 10.0n 0.0 10.05n 1.8 20.0n 1.8 20.05n 0.0 30.0n 0.0 30.05n 1.8 60.0n 1.8 60.05n 0.0)
+VMODE SIMD_MODE gnd PWL(0 0.0 5.0n 0.0 5.05n 1.8 10.0n 1.8 10.05n 0.0 15.0n 0.0 15.05n 1.8 20.0n 1.8 20.05n 0.0 25.0n 0.0 25.05n 1.8 30.0n 1.8 30.05n 0.0 35.0n 0.0 35.05n 1.8 40.0n 1.8 40.05n 0.0 45.0n 0.0 45.05n 1.8 50.0n 1.8 50.05n 0.0 55.0n 0.0 55.05n 1.8 60.0n 1.8 60.05n 0.0 65.0n 0.0 65.05n 1.8)
+.tran 2p 70.0n
+* registered sample of every output, 0.2 ns before the end of each 5 ns vector
+.meas tran S0_v0 FIND v(S0) AT=4.8n
+.meas tran S1_v0 FIND v(S1) AT=4.8n
+.meas tran S2_v0 FIND v(S2) AT=4.8n
+.meas tran S3_v0 FIND v(S3) AT=4.8n
+.meas tran S4_v0 FIND v(S4) AT=4.8n
+.meas tran S5_v0 FIND v(S5) AT=4.8n
+.meas tran S6_v0 FIND v(S6) AT=4.8n
+.meas tran S7_v0 FIND v(S7) AT=4.8n
+.meas tran C8_v0 FIND v(C8) AT=4.8n
+.meas tran C4_0_v0 FIND v(C4_0) AT=4.8n
+.meas tran S0_v1 FIND v(S0) AT=9.8n
+.meas tran S1_v1 FIND v(S1) AT=9.8n
+.meas tran S2_v1 FIND v(S2) AT=9.8n
+.meas tran S3_v1 FIND v(S3) AT=9.8n
+.meas tran S4_v1 FIND v(S4) AT=9.8n
+.meas tran S5_v1 FIND v(S5) AT=9.8n
+.meas tran S6_v1 FIND v(S6) AT=9.8n
+.meas tran S7_v1 FIND v(S7) AT=9.8n
+.meas tran C8_v1 FIND v(C8) AT=9.8n
+.meas tran C4_0_v1 FIND v(C4_0) AT=9.8n
+.meas tran S0_v2 FIND v(S0) AT=14.8n
+.meas tran S1_v2 FIND v(S1) AT=14.8n
+.meas tran S2_v2 FIND v(S2) AT=14.8n
+.meas tran S3_v2 FIND v(S3) AT=14.8n
+.meas tran S4_v2 FIND v(S4) AT=14.8n
+.meas tran S5_v2 FIND v(S5) AT=14.8n
+.meas tran S6_v2 FIND v(S6) AT=14.8n
+.meas tran S7_v2 FIND v(S7) AT=14.8n
+.meas tran C8_v2 FIND v(C8) AT=14.8n
+.meas tran C4_0_v2 FIND v(C4_0) AT=14.8n
+.meas tran S0_v3 FIND v(S0) AT=19.8n
+.meas tran S1_v3 FIND v(S1) AT=19.8n
+.meas tran S2_v3 FIND v(S2) AT=19.8n
+.meas tran S3_v3 FIND v(S3) AT=19.8n
+.meas tran S4_v3 FIND v(S4) AT=19.8n
+.meas tran S5_v3 FIND v(S5) AT=19.8n
+.meas tran S6_v3 FIND v(S6) AT=19.8n
+.meas tran S7_v3 FIND v(S7) AT=19.8n
+.meas tran C8_v3 FIND v(C8) AT=19.8n
+.meas tran C4_0_v3 FIND v(C4_0) AT=19.8n
+.meas tran S0_v4 FIND v(S0) AT=24.8n
+.meas tran S1_v4 FIND v(S1) AT=24.8n
+.meas tran S2_v4 FIND v(S2) AT=24.8n
+.meas tran S3_v4 FIND v(S3) AT=24.8n
+.meas tran S4_v4 FIND v(S4) AT=24.8n
+.meas tran S5_v4 FIND v(S5) AT=24.8n
+.meas tran S6_v4 FIND v(S6) AT=24.8n
+.meas tran S7_v4 FIND v(S7) AT=24.8n
+.meas tran C8_v4 FIND v(C8) AT=24.8n
+.meas tran C4_0_v4 FIND v(C4_0) AT=24.8n
+.meas tran S0_v5 FIND v(S0) AT=29.8n
+.meas tran S1_v5 FIND v(S1) AT=29.8n
+.meas tran S2_v5 FIND v(S2) AT=29.8n
+.meas tran S3_v5 FIND v(S3) AT=29.8n
+.meas tran S4_v5 FIND v(S4) AT=29.8n
+.meas tran S5_v5 FIND v(S5) AT=29.8n
+.meas tran S6_v5 FIND v(S6) AT=29.8n
+.meas tran S7_v5 FIND v(S7) AT=29.8n
+.meas tran C8_v5 FIND v(C8) AT=29.8n
+.meas tran C4_0_v5 FIND v(C4_0) AT=29.8n
+.meas tran S0_v6 FIND v(S0) AT=34.8n
+.meas tran S1_v6 FIND v(S1) AT=34.8n
+.meas tran S2_v6 FIND v(S2) AT=34.8n
+.meas tran S3_v6 FIND v(S3) AT=34.8n
+.meas tran S4_v6 FIND v(S4) AT=34.8n
+.meas tran S5_v6 FIND v(S5) AT=34.8n
+.meas tran S6_v6 FIND v(S6) AT=34.8n
+.meas tran S7_v6 FIND v(S7) AT=34.8n
+.meas tran C8_v6 FIND v(C8) AT=34.8n
+.meas tran C4_0_v6 FIND v(C4_0) AT=34.8n
+.meas tran S0_v7 FIND v(S0) AT=39.8n
+.meas tran S1_v7 FIND v(S1) AT=39.8n
+.meas tran S2_v7 FIND v(S2) AT=39.8n
+.meas tran S3_v7 FIND v(S3) AT=39.8n
+.meas tran S4_v7 FIND v(S4) AT=39.8n
+.meas tran S5_v7 FIND v(S5) AT=39.8n
+.meas tran S6_v7 FIND v(S6) AT=39.8n
+.meas tran S7_v7 FIND v(S7) AT=39.8n
+.meas tran C8_v7 FIND v(C8) AT=39.8n
+.meas tran C4_0_v7 FIND v(C4_0) AT=39.8n
+.meas tran S0_v8 FIND v(S0) AT=44.8n
+.meas tran S1_v8 FIND v(S1) AT=44.8n
+.meas tran S2_v8 FIND v(S2) AT=44.8n
+.meas tran S3_v8 FIND v(S3) AT=44.8n
+.meas tran S4_v8 FIND v(S4) AT=44.8n
+.meas tran S5_v8 FIND v(S5) AT=44.8n
+.meas tran S6_v8 FIND v(S6) AT=44.8n
+.meas tran S7_v8 FIND v(S7) AT=44.8n
+.meas tran C8_v8 FIND v(C8) AT=44.8n
+.meas tran C4_0_v8 FIND v(C4_0) AT=44.8n
+.meas tran S0_v9 FIND v(S0) AT=49.8n
+.meas tran S1_v9 FIND v(S1) AT=49.8n
+.meas tran S2_v9 FIND v(S2) AT=49.8n
+.meas tran S3_v9 FIND v(S3) AT=49.8n
+.meas tran S4_v9 FIND v(S4) AT=49.8n
+.meas tran S5_v9 FIND v(S5) AT=49.8n
+.meas tran S6_v9 FIND v(S6) AT=49.8n
+.meas tran S7_v9 FIND v(S7) AT=49.8n
+.meas tran C8_v9 FIND v(C8) AT=49.8n
+.meas tran C4_0_v9 FIND v(C4_0) AT=49.8n
+.meas tran S0_v10 FIND v(S0) AT=54.8n
+.meas tran S1_v10 FIND v(S1) AT=54.8n
+.meas tran S2_v10 FIND v(S2) AT=54.8n
+.meas tran S3_v10 FIND v(S3) AT=54.8n
+.meas tran S4_v10 FIND v(S4) AT=54.8n
+.meas tran S5_v10 FIND v(S5) AT=54.8n
+.meas tran S6_v10 FIND v(S6) AT=54.8n
+.meas tran S7_v10 FIND v(S7) AT=54.8n
+.meas tran C8_v10 FIND v(C8) AT=54.8n
+.meas tran C4_0_v10 FIND v(C4_0) AT=54.8n
+.meas tran S0_v11 FIND v(S0) AT=59.8n
+.meas tran S1_v11 FIND v(S1) AT=59.8n
+.meas tran S2_v11 FIND v(S2) AT=59.8n
+.meas tran S3_v11 FIND v(S3) AT=59.8n
+.meas tran S4_v11 FIND v(S4) AT=59.8n
+.meas tran S5_v11 FIND v(S5) AT=59.8n
+.meas tran S6_v11 FIND v(S6) AT=59.8n
+.meas tran S7_v11 FIND v(S7) AT=59.8n
+.meas tran C8_v11 FIND v(C8) AT=59.8n
+.meas tran C4_0_v11 FIND v(C4_0) AT=59.8n
+.meas tran S0_v12 FIND v(S0) AT=64.8n
+.meas tran S1_v12 FIND v(S1) AT=64.8n
+.meas tran S2_v12 FIND v(S2) AT=64.8n
+.meas tran S3_v12 FIND v(S3) AT=64.8n
+.meas tran S4_v12 FIND v(S4) AT=64.8n
+.meas tran S5_v12 FIND v(S5) AT=64.8n
+.meas tran S6_v12 FIND v(S6) AT=64.8n
+.meas tran S7_v12 FIND v(S7) AT=64.8n
+.meas tran C8_v12 FIND v(C8) AT=64.8n
+.meas tran C4_0_v12 FIND v(C4_0) AT=64.8n
+.meas tran S0_v13 FIND v(S0) AT=69.8n
+.meas tran S1_v13 FIND v(S1) AT=69.8n
+.meas tran S2_v13 FIND v(S2) AT=69.8n
+.meas tran S3_v13 FIND v(S3) AT=69.8n
+.meas tran S4_v13 FIND v(S4) AT=69.8n
+.meas tran S5_v13 FIND v(S5) AT=69.8n
+.meas tran S6_v13 FIND v(S6) AT=69.8n
+.meas tran S7_v13 FIND v(S7) AT=69.8n
+.meas tran C8_v13 FIND v(C8) AT=69.8n
+.meas tran C4_0_v13 FIND v(C4_0) AT=69.8n
+.control
+set color0=white
+set color1=black
+set xbrushwidth=2
+run
+set curplottitle="VedantPahariya-2023112012-PartII-Q1-SIMD8-functional-prelayout"
+plot v(SIMD_MODE)+22 v(Cin)+20 v(C4_0)+18 v(C0_1)+16 v(C8)+14 v(S7)+12 v(S6)+10 v(S5)+8 v(S4)+6 v(S3)+4 v(S2)+2 v(S1) v(S0)-2
+.endc
+.end

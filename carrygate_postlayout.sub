@@ -1,0 +1,35 @@
+* Post-layout netlist extracted with MAGIC (SCN6M_DEEP.09.tech27) from carrygate.spice
+* nfet/pfet -> CMOSN/CMOSP ; n-wells tied to VDD ; parasitic C to substrate kept
+.subckt CARRYGATE_PL C4 MODE Cg VDDX
+M1000 a_9_n43# MODEbar gnd Gnd CMOSN w=1.8u l=0.18u ad=0.486p pd=2.34u as=0.81p ps=4.5u
+M1001 VDDX C4 nout VDDX CMOSP w=1.8u l=0.18u ad=0.81p pd=4.5u as=0.486p ps=2.34u
+M1002 MODEbar MODE VDDX VDDX CMOSP w=1.8u l=0.18u ad=0.81p pd=4.5u as=0.81p ps=4.5u
+M1003 nout C4 a_9_n43# Gnd CMOSN w=1.8u l=0.18u ad=0.81p pd=4.5u as=0.486p ps=2.34u
+M1004 MODEbar MODE gnd Gnd CMOSN w=0.9u l=0.18u ad=0.405p pd=2.7u as=0.405p ps=2.7u
+M1005 nout MODEbar VDDX VDDX CMOSP w=1.8u l=0.18u ad=0.486p pd=2.34u as=0.81p ps=4.5u
+M1006 Cg nout VDDX VDDX CMOSP w=1.8u l=0.18u ad=0.81p pd=4.5u as=0.81p ps=4.5u
+M1007 Cg nout gnd Gnd CMOSN w=0.9u l=0.18u ad=0.405p pd=2.7u as=0.405p ps=2.7u
+C0 VDDX MODEbar 0.18816f
+C1 VDDX C4 0.36843f
+C3 VDDX MODE 0.06477f
+C4 VDDX nout 0.13956f
+C5 VDDX Cg 0.02272f
+C6 MODEbar C4 0.12014f
+C7 MODEbar MODE 0.02062f
+C8 MODEbar nout 0.00515f
+C9 C4 VDDX 0.00607f
+C10 C4 MODE 0.00449f
+C11 C4 nout 0.1236f
+C12 MODE gnd 0.03296f
+C13 nout Cg 0.02062f
+C14 nout gnd 0.03296f
+C15 gnd 0 0.23825f
+C16 Cg 0 0.02272f
+C17 nout 0 0.17241f
+C18 MODE 0 0.16272f
+C19 VDDX 0 0.205f
+C20 C4 0 0.34555f
+C21 MODEbar 0 0.10492f
+C22 VDDX 0 2.71288f
+.ends CARRYGATE_PL
+* 8 transistors, 22 parasitic capacitors

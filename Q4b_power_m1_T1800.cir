@@ -1,0 +1,144 @@
+* Part-II Q4(b) : average power over 10 cycles, SIMD-reconfigurable, SIMD_MODE=1 (2 x 4-bit), built from complete.cir
+* Tclk = 1800.0 ps (fclk = 0.5556 GHz); identical vectors in all three files
+* Pavg = VDD/T * integral(I_VDD) = -VDD * avg(i(Vdd)) over [t_start, t_start+10*Tclk]
+* vectors (A,B,Cin): (00,00,0), (FF,00,0), (FF,00,1), (5A,A5,0), (FF,01,0), (37,C9,1), (80,80,0), (0F,F1,1), (AA,55,1), (6C,3B,0), (FF,00,1), (12,ED,0)
+.include TSMC_180nm.txt
+.option scale=0.09u
+.param SUPPLY=1.8
+.global gnd vdd
+Vdd vdd gnd 'SUPPLY'
+.include SIMD8_complete.sub
+
+Xm1 A0 A1 A2 A3 A4 A5 A6 A7 B0 B1 B2 B3 B4 B5 B6 B7 Cin MODE_m1 clk
++ Q0_m1 Q1_m1 Q2_m1 Q3_m1 Q4_m1 Q5_m1 Q6_m1 Q7_m1 Cout0_m1 Cout_m1 C0_m1 s0_m1 s1_m1 s2_m1 s3_m1 s4_m1 s5_m1 s6_m1 s7_m1 C4_0_m1 C0_1_m1 C8_m1 SIMD8_SYS
+VMODE_m1 MODE_m1 gnd 'SUPPLY'
+Vclk clk gnd PULSE(0 'SUPPLY' 1.0n 50p 50p 0.85000n 1.80000n)
+VA0 A0 gnd PWL(0 0.0 1.9000n 0.0 1.9500n 1.8 5.5000n 1.8 5.5500n 0.0 7.3000n 0.0 7.3500n 1.8 10.9000n 1.8 10.9500n 0.0 12.7000n 0.0 12.7500n 1.8 14.5000n 1.8 14.5500n 0.0 18.1000n 0.0 18.1500n 1.8 19.9000n 1.8 19.9500n 0.0)
+VA1 A1 gnd PWL(0 0.0 1.9000n 0.0 1.9500n 1.8 10.9000n 1.8 10.9500n 0.0 12.7000n 0.0 12.7500n 1.8 16.3000n 1.8 16.3500n 0.0 18.1000n 0.0 18.1500n 1.8)
+VA2 A2 gnd PWL(0 0.0 1.9000n 0.0 1.9500n 1.8 5.5000n 1.8 5.5500n 0.0 7.3000n 0.0 7.3500n 1.8 10.9000n 1.8 10.9500n 0.0 12.7000n 0.0 12.7500n 1.8 14.5000n 1.8 14.5500n 0.0 16.3000n 0.0 16.3500n 1.8 19.9000n 1.8 19.9500n 0.0)
+VA3 A3 gnd PWL(0 0.0 1.9000n 0.0 1.9500n 1.8 9.1000n 1.8 9.1500n 0.0 12.7000n 0.0 12.7500n 1.8 19.9000n 1.8 19.9500n 0.0)
+VA4 A4 gnd PWL(0 0.0 1.9000n 0.0 1.9500n 1.8 10.9000n 1.8 10.9500n 0.0 18.1000n 0.0 18.1500n 1.8)
+VA5 A5 gnd PWL(0 0.0 1.9000n 0.0 1.9500n 1.8 5.5000n 1.8 5.5500n 0.0 7.3000n 0.0 7.3500n 1.8 10.9000n 1.8 10.9500n 0.0 14.5000n 0.0 14.5500n 1.8 19.9000n 1.8 19.9500n 0.0)
+VA6 A6 gnd PWL(0 0.0 1.9000n 0.0 1.9500n 1.8 9.1000n 1.8 9.1500n 0.0 16.3000n 0.0 16.3500n 1.8 19.9000n 1.8 19.9500n 0.0)
+VA7 A7 gnd PWL(0 0.0 1.9000n 0.0 1.9500n 1.8 5.5000n 1.8 5.5500n 0.0 7.3000n 0.0 7.3500n 1.8 9.1000n 1.8 9.1500n 0.0 10.9000n 0.0 10.9500n 1.8 12.7000n 1.8 12.7500n 0.0 14.5000n 0.0 14.5500n 1.8 16.3000n 1.8 16.3500n 0.0 18.1000n 0.0 18.1500n 1.8 19.9000n 1.8 19.9500n 0.0)
+VB0 B0 gnd PWL(0 0.0 5.5000n 0.0 5.5500n 1.8 10.9000n 1.8 10.9500n 0.0 12.7000n 0.0 12.7500n 1.8 18.1000n 1.8 18.1500n 0.0 19.9000n 0.0 19.9500n 1.8)
+VB1 B1 gnd PWL(0 0.0 16.3000n 0.0 16.3500n 1.8 18.1000n 1.8 18.1500n 0.0)
+VB2 B2 gnd PWL(0 0.0 5.5000n 0.0 5.5500n 1.8 7.3000n 1.8 7.3500n 0.0 14.5000n 0.0 14.5500n 1.8 16.3000n 1.8 16.3500n 0.0 19.9000n 0.0 19.9500n 1.8)
+VB3 B3 gnd PWL(0 0.0 9.1000n 0.0 9.1500n 1.8 10.9000n 1.8 10.9500n 0.0 16.3000n 0.0 16.3500n 1.8 18.1000n 1.8 18.1500n 0.0 19.9000n 0.0 19.9500n 1.8)
+VB4 B4 gnd PWL(0 0.0 12.7000n 0.0 12.7500n 1.8 18.1000n 1.8 18.1500n 0.0)
+VB5 B5 gnd PWL(0 0.0 5.5000n 0.0 5.5500n 1.8 7.3000n 1.8 7.3500n 0.0 12.7000n 0.0 12.7500n 1.8 14.5000n 1.8 14.5500n 0.0 16.3000n 0.0 16.3500n 1.8 18.1000n 1.8 18.1500n 0.0 19.9000n 0.0 19.9500n 1.8)
+VB6 B6 gnd PWL(0 0.0 9.1000n 0.0 9.1500n 1.8 10.9000n 1.8 10.9500n 0.0 12.7000n 0.0 12.7500n 1.8 16.3000n 1.8 16.3500n 0.0 19.9000n 0.0 19.9500n 1.8)
+VB7 B7 gnd PWL(0 0.0 5.5000n 0.0 5.5500n 1.8 7.3000n 1.8 7.3500n 0.0 9.1000n 0.0 9.1500n 1.8 14.5000n 1.8 14.5500n 0.0 19.9000n 0.0 19.9500n 1.8)
+VCin Cin gnd PWL(0 0.0 3.7000n 0.0 3.7500n 1.8 5.5000n 1.8 5.5500n 0.0 9.1000n 0.0 9.1500n 1.8 10.9000n 1.8 10.9500n 0.0 12.7000n 0.0 12.7500n 1.8 16.3000n 1.8 16.3500n 0.0 18.1000n 0.0 18.1500n 1.8 19.9000n 1.8 19.9500n 0.0)
+.tran 1p 23.6800n
+.meas tran iavg AVG i(Vdd) FROM=4.6000n TO=22.6000n
+.meas tran pavg param='-SUPPLY*iavg'
+.meas tran Q0_m1_v2 FIND v(Q0_m1) AT=7.3000n
+.meas tran Q1_m1_v2 FIND v(Q1_m1) AT=7.3000n
+.meas tran Q2_m1_v2 FIND v(Q2_m1) AT=7.3000n
+.meas tran Q3_m1_v2 FIND v(Q3_m1) AT=7.3000n
+.meas tran Q4_m1_v2 FIND v(Q4_m1) AT=7.3000n
+.meas tran Q5_m1_v2 FIND v(Q5_m1) AT=7.3000n
+.meas tran Q6_m1_v2 FIND v(Q6_m1) AT=7.3000n
+.meas tran Q7_m1_v2 FIND v(Q7_m1) AT=7.3000n
+.meas tran Cout_m1_v2 FIND v(Cout_m1) AT=7.3000n
+.meas tran Cout0_m1_v2 FIND v(Cout0_m1) AT=7.3000n
+.meas tran Q0_m1_v3 FIND v(Q0_m1) AT=9.1000n
+.meas tran Q1_m1_v3 FIND v(Q1_m1) AT=9.1000n
+.meas tran Q2_m1_v3 FIND v(Q2_m1) AT=9.1000n
+.meas tran Q3_m1_v3 FIND v(Q3_m1) AT=9.1000n
+.meas tran Q4_m1_v3 FIND v(Q4_m1) AT=9.1000n
+.meas tran Q5_m1_v3 FIND v(Q5_m1) AT=9.1000n
+.meas tran Q6_m1_v3 FIND v(Q6_m1) AT=9.1000n
+.meas tran Q7_m1_v3 FIND v(Q7_m1) AT=9.1000n
+.meas tran Cout_m1_v3 FIND v(Cout_m1) AT=9.1000n
+.meas tran Cout0_m1_v3 FIND v(Cout0_m1) AT=9.1000n
+.meas tran Q0_m1_v4 FIND v(Q0_m1) AT=10.9000n
+.meas tran Q1_m1_v4 FIND v(Q1_m1) AT=10.9000n
+.meas tran Q2_m1_v4 FIND v(Q2_m1) AT=10.9000n
+.meas tran Q3_m1_v4 FIND v(Q3_m1) AT=10.9000n
+.meas tran Q4_m1_v4 FIND v(Q4_m1) AT=10.9000n
+.meas tran Q5_m1_v4 FIND v(Q5_m1) AT=10.9000n
+.meas tran Q6_m1_v4 FIND v(Q6_m1) AT=10.9000n
+.meas tran Q7_m1_v4 FIND v(Q7_m1) AT=10.9000n
+.meas tran Cout_m1_v4 FIND v(Cout_m1) AT=10.9000n
+.meas tran Cout0_m1_v4 FIND v(Cout0_m1) AT=10.9000n
+.meas tran Q0_m1_v5 FIND v(Q0_m1) AT=12.7000n
+.meas tran Q1_m1_v5 FIND v(Q1_m1) AT=12.7000n
+.meas tran Q2_m1_v5 FIND v(Q2_m1) AT=12.7000n
+.meas tran Q3_m1_v5 FIND v(Q3_m1) AT=12.7000n
+.meas tran Q4_m1_v5 FIND v(Q4_m1) AT=12.7000n
+.meas tran Q5_m1_v5 FIND v(Q5_m1) AT=12.7000n
+.meas tran Q6_m1_v5 FIND v(Q6_m1) AT=12.7000n
+.meas tran Q7_m1_v5 FIND v(Q7_m1) AT=12.7000n
+.meas tran Cout_m1_v5 FIND v(Cout_m1) AT=12.7000n
+.meas tran Cout0_m1_v5 FIND v(Cout0_m1) AT=12.7000n
+.meas tran Q0_m1_v6 FIND v(Q0_m1) AT=14.5000n
+.meas tran Q1_m1_v6 FIND v(Q1_m1) AT=14.5000n
+.meas tran Q2_m1_v6 FIND v(Q2_m1) AT=14.5000n
+.meas tran Q3_m1_v6 FIND v(Q3_m1) AT=14.5000n
+.meas tran Q4_m1_v6 FIND v(Q4_m1) AT=14.5000n
+.meas tran Q5_m1_v6 FIND v(Q5_m1) AT=14.5000n
+.meas tran Q6_m1_v6 FIND v(Q6_m1) AT=14.5000n
+.meas tran Q7_m1_v6 FIND v(Q7_m1) AT=14.5000n
+.meas tran Cout_m1_v6 FIND v(Cout_m1) AT=14.5000n
+.meas tran Cout0_m1_v6 FIND v(Cout0_m1) AT=14.5000n
+.meas tran Q0_m1_v7 FIND v(Q0_m1) AT=16.3000n
+.meas tran Q1_m1_v7 FIND v(Q1_m1) AT=16.3000n
+.meas tran Q2_m1_v7 FIND v(Q2_m1) AT=16.3000n
+.meas tran Q3_m1_v7 FIND v(Q3_m1) AT=16.3000n
+.meas tran Q4_m1_v7 FIND v(Q4_m1) AT=16.3000n
+.meas tran Q5_m1_v7 FIND v(Q5_m1) AT=16.3000n
+.meas tran Q6_m1_v7 FIND v(Q6_m1) AT=16.3000n
+.meas tran Q7_m1_v7 FIND v(Q7_m1) AT=16.3000n
+.meas tran Cout_m1_v7 FIND v(Cout_m1) AT=16.3000n
+.meas tran Cout0_m1_v7 FIND v(Cout0_m1) AT=16.3000n
+.meas tran Q0_m1_v8 FIND v(Q0_m1) AT=18.1000n
+.meas tran Q1_m1_v8 FIND v(Q1_m1) AT=18.1000n
+.meas tran Q2_m1_v8 FIND v(Q2_m1) AT=18.1000n
+.meas tran Q3_m1_v8 FIND v(Q3_m1) AT=18.1000n
+.meas tran Q4_m1_v8 FIND v(Q4_m1) AT=18.1000n
+.meas tran Q5_m1_v8 FIND v(Q5_m1) AT=18.1000n
+.meas tran Q6_m1_v8 FIND v(Q6_m1) AT=18.1000n
+.meas tran Q7_m1_v8 FIND v(Q7_m1) AT=18.1000n
+.meas tran Cout_m1_v8 FIND v(Cout_m1) AT=18.1000n
+.meas tran Cout0_m1_v8 FIND v(Cout0_m1) AT=18.1000n
+.meas tran Q0_m1_v9 FIND v(Q0_m1) AT=19.9000n
+.meas tran Q1_m1_v9 FIND v(Q1_m1) AT=19.9000n
+.meas tran Q2_m1_v9 FIND v(Q2_m1) AT=19.9000n
+.meas tran Q3_m1_v9 FIND v(Q3_m1) AT=19.9000n
+.meas tran Q4_m1_v9 FIND v(Q4_m1) AT=19.9000n
+.meas tran Q5_m1_v9 FIND v(Q5_m1) AT=19.9000n
+.meas tran Q6_m1_v9 FIND v(Q6_m1) AT=19.9000n
+.meas tran Q7_m1_v9 FIND v(Q7_m1) AT=19.9000n
+.meas tran Cout_m1_v9 FIND v(Cout_m1) AT=19.9000n
+.meas tran Cout0_m1_v9 FIND v(Cout0_m1) AT=19.9000n
+.meas tran Q0_m1_v10 FIND v(Q0_m1) AT=21.7000n
+.meas tran Q1_m1_v10 FIND v(Q1_m1) AT=21.7000n
+.meas tran Q2_m1_v10 FIND v(Q2_m1) AT=21.7000n
+.meas tran Q3_m1_v10 FIND v(Q3_m1) AT=21.7000n
+.meas tran Q4_m1_v10 FIND v(Q4_m1) AT=21.7000n
+.meas tran Q5_m1_v10 FIND v(Q5_m1) AT=21.7000n
+.meas tran Q6_m1_v10 FIND v(Q6_m1) AT=21.7000n
+.meas tran Q7_m1_v10 FIND v(Q7_m1) AT=21.7000n
+.meas tran Cout_m1_v10 FIND v(Cout_m1) AT=21.7000n
+.meas tran Cout0_m1_v10 FIND v(Cout0_m1) AT=21.7000n
+.meas tran Q0_m1_v11 FIND v(Q0_m1) AT=23.5000n
+.meas tran Q1_m1_v11 FIND v(Q1_m1) AT=23.5000n
+.meas tran Q2_m1_v11 FIND v(Q2_m1) AT=23.5000n
+.meas tran Q3_m1_v11 FIND v(Q3_m1) AT=23.5000n
+.meas tran Q4_m1_v11 FIND v(Q4_m1) AT=23.5000n
+.meas tran Q5_m1_v11 FIND v(Q5_m1) AT=23.5000n
+.meas tran Q6_m1_v11 FIND v(Q6_m1) AT=23.5000n
+.meas tran Q7_m1_v11 FIND v(Q7_m1) AT=23.5000n
+.meas tran Cout_m1_v11 FIND v(Cout_m1) AT=23.5000n
+.meas tran Cout0_m1_v11 FIND v(Cout0_m1) AT=23.5000n
+.control
+set color0=white
+set color1=black
+set xbrushwidth=2
+run
+set curplottitle="VedantPahariya-2023112012-PartII-Q4b-supply-current-m1-T1800"
+plot -i(Vdd)*1000
+.endc
+.end

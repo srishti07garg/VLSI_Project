@@ -1,0 +1,117 @@
+* ---------------------------------------------------------------------------
+* Part II : 8-bit adders built from two instances of CLA4_COMPLETE (complete.cir)
+* Units: lambda (.option scale=0.09u must be set by the testbench)
+* ---------------------------------------------------------------------------
+.include CLA4_complete.sub
+.include TSPC_dff.sub
+
+* carry-gating cell  Cg = C4 . MODE'  (MAGIC extraction of Magic/carrygate.mag)
+.subckt CARRYGATE_PL C4 MODE Cg
+M1000 a_9_n43# MODEbar gnd Gnd CMOSN w=20 l=2
++  ad=60p pd=26u as=100p ps=50u
+M1001 VDD C4 nout VDD CMOSP w=20 l=2
++  ad=100p pd=50u as=60p ps=26u
+M1002 MODEbar MODE VDD VDD CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1003 nout C4 a_9_n43# Gnd CMOSN w=20 l=2
++  ad=100p pd=50u as=60p ps=26u
+M1004 MODEbar MODE gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+M1005 nout MODEbar VDD VDD CMOSP w=20 l=2
++  ad=60p pd=26u as=100p ps=50u
+M1006 Cg nout VDD VDD CMOSP w=20 l=2
++  ad=100p pd=50u as=100p ps=50u
+M1007 Cg nout gnd Gnd CMOSN w=10 l=2
++  ad=50p pd=30u as=50p ps=30u
+C0 VDD MODEbar 0.18816f
+C1 VDD C4 0.36843f
+C3 VDD MODE 0.06477f
+C4 VDD nout 0.13956f
+C5 VDD Cg 0.02272f
+C6 MODEbar C4 0.12014f
+C7 MODEbar MODE 0.02062f
+C8 MODEbar nout 0.00515f
+C9 C4 VDD 0.00607f
+C10 C4 MODE 0.00449f
+C11 C4 nout 0.1236f
+C12 MODE gnd 0.03296f
+C13 nout Cg 0.02062f
+C14 nout gnd 0.03296f
+C15 gnd 0 0.23825f
+C16 Cg 0 0.02272f
+C17 nout 0 0.17241f
+C18 MODE 0 0.16272f
+C19 VDD 0 0.205f
+C20 C4 0 0.34555f
+C21 MODEbar 0 0.10492f
+C22 VDD 0 2.71288f
+.ends CARRYGATE_PL
+
+* SIMD-reconfigurable adder : CLA0 -> carry-gating cell -> CLA1
+*  route capacitances = MAGIC extraction of the top-level wiring of Magic/SIMD8.mag
+*  (metal-4 C4 route 1.14 fF, Cg metal-1 0.09 fF, SIMD_MODE 0.11 fF)
+.subckt SIMD8 A0 A1 A2 A3 A4 A5 A6 A7 B0 B1 B2 B3 B4 B5 B6 B7 C0 clk
++ S0 S1 S2 S3 S4 S5 S6 S7 Cout0 Cout s_0 s_1 s_2 s_3 s_4 s_5 s_6 s_7 C4_0 SIMD_MODE C0_1 C8
+XCLA0 A0 A1 A2 A3 B0 B1 B2 B3 C0   clk S0 S1 S2 S3 Cout0 s_0 s_1 s_2 s_3 C4_0 CLA4_COMPLETE
+XGATE C4_0 SIMD_MODE C0_1 CARRYGATE_PL
+XCLA1 A4 A5 A6 A7 B4 B5 B6 B7 C0_1 clk S4 S5 S6 S7 Cout  s_4 s_5 s_6 s_7 C8   CLA4_COMPLETE
+Cr1 C4_0 0 1.14429f
+Cr2 C0_1 0 0.09161f
+Cr3 SIMD_MODE 0 0.10932f
+.ends SIMD8
+
+* Baseline direct 8-bit CLA : C4 of CLA0 wired straight to C0 of CLA1
+*  route capacitance from Magic/BASE8.mag (metal-4 route 1.38 fF)
+.subckt BASE8 A0 A1 A2 A3 A4 A5 A6 A7 B0 B1 B2 B3 B4 B5 B6 B7 C0 clk
++ S0 S1 S2 S3 S4 S5 S6 S7 Cout0 Cout s_0 s_1 s_2 s_3 s_4 s_5 s_6 s_7 C4_0 C8
+XCLA0 A0 A1 A2 A3 B0 B1 B2 B3 C0   clk S0 S1 S2 S3 Cout0 s_0 s_1 s_2 s_3 C4_0 CLA4_COMPLETE
+XCLA1 A4 A5 A6 A7 B4 B5 B6 B7 C4_0 clk S4 S5 S6 S7 Cout  s_4 s_5 s_6 s_7 C8   CLA4_COMPLETE
+Cr1 C4_0 0 1.38026f
+.ends BASE8
+
+* complete systems of Fig. 1(i): 17 input registers (A7..A0, B7..B0, Cin) + adder
+.subckt SIMD8_SYS A0 A1 A2 A3 A4 A5 A6 A7 B0 B1 B2 B3 B4 B5 B6 B7 Cin MODE clk
++ S0 S1 S2 S3 S4 S5 S6 S7 Cout0 Cout C0 s_0 s_1 s_2 s_3 s_4 s_5 s_6 s_7 C4_0 C0_1 C8
+XA0 A0 qa0 clk TSPC_DFF
+XA1 A1 qa1 clk TSPC_DFF
+XA2 A2 qa2 clk TSPC_DFF
+XA3 A3 qa3 clk TSPC_DFF
+XA4 A4 qa4 clk TSPC_DFF
+XA5 A5 qa5 clk TSPC_DFF
+XA6 A6 qa6 clk TSPC_DFF
+XA7 A7 qa7 clk TSPC_DFF
+XB0 B0 qb0 clk TSPC_DFF
+XB1 B1 qb1 clk TSPC_DFF
+XB2 B2 qb2 clk TSPC_DFF
+XB3 B3 qb3 clk TSPC_DFF
+XB4 B4 qb4 clk TSPC_DFF
+XB5 B5 qb5 clk TSPC_DFF
+XB6 B6 qb6 clk TSPC_DFF
+XB7 B7 qb7 clk TSPC_DFF
+XC Cin C0 clk TSPC_DFF
+XDUT qa0 qa1 qa2 qa3 qa4 qa5 qa6 qa7 qb0 qb1 qb2 qb3 qb4 qb5 qb6 qb7 C0 clk
++ S0 S1 S2 S3 S4 S5 S6 S7 Cout0 Cout s_0 s_1 s_2 s_3 s_4 s_5 s_6 s_7 C4_0 MODE C0_1 C8 SIMD8
+.ends SIMD8_SYS
+
+.subckt BASE8_SYS A0 A1 A2 A3 A4 A5 A6 A7 B0 B1 B2 B3 B4 B5 B6 B7 Cin clk
++ S0 S1 S2 S3 S4 S5 S6 S7 Cout0 Cout C0 s_0 s_1 s_2 s_3 s_4 s_5 s_6 s_7 C4_0 C8
+XA0 A0 qa0 clk TSPC_DFF
+XA1 A1 qa1 clk TSPC_DFF
+XA2 A2 qa2 clk TSPC_DFF
+XA3 A3 qa3 clk TSPC_DFF
+XA4 A4 qa4 clk TSPC_DFF
+XA5 A5 qa5 clk TSPC_DFF
+XA6 A6 qa6 clk TSPC_DFF
+XA7 A7 qa7 clk TSPC_DFF
+XB0 B0 qb0 clk TSPC_DFF
+XB1 B1 qb1 clk TSPC_DFF
+XB2 B2 qb2 clk TSPC_DFF
+XB3 B3 qb3 clk TSPC_DFF
+XB4 B4 qb4 clk TSPC_DFF
+XB5 B5 qb5 clk TSPC_DFF
+XB6 B6 qb6 clk TSPC_DFF
+XB7 B7 qb7 clk TSPC_DFF
+XC Cin C0 clk TSPC_DFF
+XDUT qa0 qa1 qa2 qa3 qa4 qa5 qa6 qa7 qb0 qb1 qb2 qb3 qb4 qb5 qb6 qb7 C0 clk
++ S0 S1 S2 S3 S4 S5 S6 S7 Cout0 Cout s_0 s_1 s_2 s_3 s_4 s_5 s_6 s_7 C4_0 C8 BASE8
+.ends BASE8_SYS

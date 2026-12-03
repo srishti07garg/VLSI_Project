@@ -1,0 +1,195 @@
+* ---------------------------------------------------------------------------
+* 4-bit CLA module (pre-layout / schematic), identical to Part-I CLA_Block.cir,
+* wrapped as a sub-circuit so that it can be instantiated twice (CLA0, CLA1).
+*   ports : A0..A3 B0..B3 C0 | S0..S3 C4
+* Requires: .param LAMBDA, scalen, scalep  and the TSMC_180nm.txt models
+* ---------------------------------------------------------------------------
+.subckt inv y x
+    .param width_N= {scalen*20*LAMBDA}
+    .param width_P= {scalep*40*LAMBDA}
+    M1 y x gnd gnd CMOSN W={width_N} L={2*LAMBDA}
+    + AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
+    + AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+    M2 y x vdd vdd CMOSP W={width_P} L={2*LAMBDA}
+    + AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
+    + AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+.ends inv
+
+.subckt NORlar out A B
+    .param width_N={scalen*80*LAMBDA}
+    .param width_P={scalep*160*LAMBDA}
+    M1 t1 A vdd vdd CMOSP W={width_P} L={2*LAMBDA}
+    + AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
+    + AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+    M2 out B t1 vdd CMOSP W={width_P} L={2*LAMBDA}
+    + AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
+    + AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+    M3 out A gnd gnd CMOSN W={width_N} L={2*LAMBDA}
+    + AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
+    + AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+    M4 out B gnd gnd CMOSN W={width_N} L={2*LAMBDA}
+    + AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
+    + AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends NORlar
+
+.subckt NOR out A B
+    .param width_N={scalen*40*LAMBDA}
+    .param width_P={scalep*80*LAMBDA}
+    M1 t1 A vdd vdd CMOSP W={width_P} L={2*LAMBDA}
+    + AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
+    + AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+    M2 out B t1 vdd CMOSP W={width_P} L={2*LAMBDA}
+    + AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
+    + AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+    M3 out A gnd gnd CMOSN W={width_N} L={2*LAMBDA}
+    + AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
+    + AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+    M4 out B gnd gnd CMOSN W={width_N} L={2*LAMBDA}
+    + AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
+    + AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends NOR
+
+.subckt NORsma out A B
+    .param width_N={scalen*20*LAMBDA}
+    .param width_P={scalep*40*LAMBDA}
+    M1 t1 A vdd vdd CMOSP W={width_P} L={2*LAMBDA}
+    + AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
+    + AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+    M2 out B t1 vdd CMOSP W={width_P} L={2*LAMBDA}
+    + AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
+    + AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+    M3 out A gnd gnd CMOSN W={width_N} L={2*LAMBDA}
+    + AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
+    + AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+    M4 out B gnd gnd CMOSN W={width_N} L={2*LAMBDA}
+    + AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
+    + AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends NORsma
+
+.subckt OR out A B
+    X1 t1 A B NOR
+    X2 out t1 inv
+.ends OR
+
+.subckt NANDlar out A B
+    .param width_N={scalen*80*LAMBDA}
+    .param width_P={scalep*80*LAMBDA}
+    M1 out A vdd vdd CMOSP W={width_P} L={2*LAMBDA}
+    + AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
+    + AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+    M2 out B vdd vdd CMOSP W={width_P} L={2*LAMBDA}
+    + AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
+    + AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+    M3 out A t2 gnd CMOSN W={width_N} L={2*LAMBDA}
+    + AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
+    + AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+    M4 t2 B gnd gnd CMOSN W={width_N} L={2*LAMBDA}
+    + AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
+    + AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends NANDlar
+
+.subckt NAND out A B
+    .param width_N={scalen*40*LAMBDA}
+    .param width_P={scalep*40*LAMBDA}
+    M1 out A vdd vdd CMOSP W={width_P} L={2*LAMBDA}
+    + AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
+    + AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+    M2 out B vdd vdd CMOSP W={width_P} L={2*LAMBDA}
+    + AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
+    + AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+    M3 out A t2 gnd CMOSN W={width_N} L={2*LAMBDA}
+    + AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
+    + AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+    M4 t2 B gnd gnd CMOSN W={width_N} L={2*LAMBDA}
+    + AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
+    + AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends NAND
+
+.subckt AND out A B
+    X1 t1 A B NAND
+    X2 out t1 inv
+.ends AND
+
+.subckt XORpass out A B
+    X1 Abar A inv
+    .param width_N= {0.5*8*LAMBDA}
+    .param width_P= {0.5*16*LAMBDA}
+    M1 out B A vdd CMOSP W={width_P} L={2*LAMBDA}
+    + AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
+    + AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+    M2 out B Abar gnd CMOSN W={width_N} L={2*LAMBDA}
+    + AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
+    + AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+    M3 out A B vdd CMOSP W={width_P} L={2*LAMBDA}
+    + AS={5*width_P*LAMBDA} PS={10*LAMBDA+2*width_P}
+    + AD={5*width_P*LAMBDA} PD={10*LAMBDA+2*width_P}
+    M4 B Abar out gnd CMOSN W={width_N} L={2*LAMBDA}
+    + AS={5*width_N*LAMBDA} PS={10*LAMBDA+2*width_N}
+    + AD={5*width_N*LAMBDA} PD={10*LAMBDA+2*width_N}
+.ends XORpass
+
+.subckt progen Ai Bi Gi Pti Pi
+    X1 Pti Ai Bi NORlar
+    X2 Gi Ai Bi NANDlar
+    X3 Pi Ai Bi XORpass
+.ends progen
+
+.subckt inter Gi Pti Gi_1 Pti_1 Pij GPG
+    X1 Pij Pti Pti_1 NORsma
+    X2 t1 Pti Gi_1 NORsma
+    X3 t2 t1 inv
+    X4 GPG Gi t2 NAND
+.ends inter
+
+.subckt AndOr Pij GPG C Cout
+    X1 t1 Pij C AND
+    X2 t2 GPG t1 NORsma
+    X3 Cout t2 inv
+.ends AndOr
+
+* ---- 4-bit CLA (same instance list as CLA_Block.cir) ----
+.subckt CLA4 A0 A1 A2 A3 B0 B1 B2 B3 Cin S0 S1 S2 S3 C4
+X0 A0 B0 G0 Pt0 P0 progen
+X1 A1 B1 G1 Pt1 P1 progen
+X2 A2 B2 G2 Pt2 P2 progen
+X3 A3 B3 G3 Pt3 P3 progen
+X4 titu Cinbar Pt0 OR
+X51 C1 titu G0 NAND
+X5 G1 Pt1 G0 Pt0 P10 GPG1 inter
+X6 G2 Pt2 G1 Pt1 P21 GPG2 inter
+X7 G3 Pt3 G2 Pt2 P32 GPG3 inter
+X8 P10 GPG1 Cin C2 AndOr
+X9 P21 GPG2 C1 C3 AndOr
+X10 Cinbar Cin inv
+X11 S0 Cin P0 XORpass
+X12 S1 C1 P1 XORpass
+X13 S2 C2 P2 XORpass
+X14 S3 C3 P3 XORpass
+X15 temp1 P32 GPG1 AND
+X16 Gout temp1 GPG3 NOR
+X17 Pout P32 P10 NAND
+X18 temp2 Pout Cinbar OR
+X19 C4 temp2 Gout NAND
+.ends CLA4
+
+* ---- carry-gating cell (pre-layout), sizes identical to carrygate.mag ----
+*  Cg = C4 . MODE'  =  INV( NAND( MODE', C4 ) )
+*  INV1 : Wn = 0.9u (10L), Wp = 1.8u (20L)
+*  NAND : Wn = Wp = 1.8u (20L); C4 drives the nMOS next to the output (late input)
+*  INV2 : Wn = 0.9u (10L), Wp = 1.8u (20L)
+.subckt CARRYGATE C4 MODE Cg
+M1 MODEbar MODE vdd vdd CMOSP W=1.8u L=0.18u AS=0.81p PS=4.5u AD=0.81p PD=4.5u
+M2 MODEbar MODE gnd gnd CMOSN W=0.9u L=0.18u AS=0.405p PS=2.7u AD=0.405p PD=2.7u
+M3 nout MODEbar vdd vdd CMOSP W=1.8u L=0.18u AS=0.81p PS=4.5u AD=0.81p PD=4.5u
+M4 nout C4 vdd vdd CMOSP W=1.8u L=0.18u AS=0.81p PS=4.5u AD=0.81p PD=4.5u
+M5 nout C4 n1 gnd CMOSN W=1.8u L=0.18u AS=0.324p PS=2.16u AD=0.81p PD=4.5u
+M6 n1 MODEbar gnd gnd CMOSN W=1.8u L=0.18u AS=0.81p PS=4.5u AD=0.324p PD=2.16u
+M7 Cg nout vdd vdd CMOSP W=1.8u L=0.18u AS=0.81p PS=4.5u AD=0.81p PD=4.5u
+M8 Cg nout gnd gnd CMOSN W=0.9u L=0.18u AS=0.405p PS=2.7u AD=0.405p PD=2.7u
+.ends CARRYGATE
+
+* ---- output load required by the handout: Wp/Wn = 20L/10L, L = 2L ----
+.subckt LOADINV in
+M1 o in gnd gnd CMOSN W=0.9u L=0.18u
+M2 o in vdd vdd CMOSP W=1.8u L=0.18u
+.ends LOADINV
