@@ -1,0 +1,22 @@
+[dumpfile] "tb_add_cla4.vcd"
+[timestart] 0
+[size] 1400 500
+*-18.000000 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 200
+[signals_width] 160
+@28
+tb_add_cla4.clk
+tb_add_cla4.rst
+@200
+-inputs
+@24
+tb_add_cla4.A[3:0]
+tb_add_cla4.B[3:0]
+@28
+tb_add_cla4.Cin
+@200
+-outputs
+@24
+tb_add_cla4.S[3:0]
+@28
+tb_add_cla4.Cout

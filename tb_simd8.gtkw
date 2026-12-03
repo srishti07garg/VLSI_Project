@@ -1,0 +1,29 @@
+[dumpfile] "tb_simd8.vcd"
+[timestart] 0
+[size] 1400 700
+*-21.000000 0 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1 -1
+[sst_width] 200
+[signals_width] 160
+@28
+tb_simd8.clk
+tb_simd8.rst
+@200
+-inputs (applied)
+@28
+tb_simd8.Mr
+tb_simd8.Cr
+@22
+tb_simd8.Ar[7:0]
+tb_simd8.Br[7:0]
+@200
+-outputs (2 edges later)
+@22
+tb_simd8.Sr[7:0]
+@28
+tb_simd8.Coutr
+tb_simd8.Cout0r
+@200
+-inside the adder
+@28
+tb_simd8.rdut.u_add.c4_0
+tb_simd8.rdut.u_add.cin1

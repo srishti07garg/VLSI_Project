@@ -1,0 +1,126 @@
+magic
+tech scmos
+timestamp 0
+<< metal1 >>
+rect 376 -3 396 0
+rect 376 -47 396 -44
+rect 377 -131 396 -128
+rect 377 -240 396 -237
+rect 377 -349 396 -346
+rect 160 -1 164 26
+rect 198 -500 203 -471
+rect -133 -490 -128 -460
+rect -150 -47 -128 -43
+rect 1056 -3 1076 0
+rect 1056 -47 1076 -44
+rect 1057 -131 1076 -128
+rect 1057 -240 1076 -237
+rect 1057 -349 1076 -346
+rect 840 -1 844 26
+rect 878 -500 883 -471
+rect 547 -490 552 -460
+rect 150 20 854 26
+rect 190 -500 890 -494
+rect 500 -47 552 -43
+rect 499 -432 505 -428
+rect 408 -374 420 -369
+rect 470 -500 474 -469
+rect 396 -432 421 -428
+<< m2contact >>
+rect -133 -490 -128 -485
+rect 547 -490 552 -485
+rect 500 -47 505 -42
+rect 500 -433 505 -428
+rect 408 -374 413 -369
+<< metal2 >>
+rect -133 -515 -128 -485
+rect 547 -515 552 -485
+rect -140 -515 560 -509
+rect 460 -383 463 -360
+rect 501 -433 504 -42
+rect 409 -515 412 -369
+<< m3contact >>
+rect -41 -123 -36 -118
+rect -41 -232 -36 -227
+rect -41 -341 -36 -336
+rect -41 -450 -36 -445
+rect 639 -123 644 -118
+rect 639 -232 644 -227
+rect 639 -341 644 -336
+rect 639 -450 644 -445
+rect 459 -383 464 -378
+<< m123contact >>
+rect -93 -80 -88 -75
+rect -93 -189 -88 -184
+rect -93 -298 -88 -293
+rect -93 -407 -88 -402
+rect 587 -80 592 -75
+rect 587 -189 592 -184
+rect 587 -298 592 -293
+rect 587 -407 592 -402
+rect 266 -383 271 -378
+<< metal3 >>
+rect -150 -80 -93 -75
+rect -150 -123 -41 -118
+rect -150 -189 -93 -184
+rect -150 -232 -41 -227
+rect -150 -298 -93 -293
+rect -150 -341 -41 -336
+rect -150 -407 -93 -402
+rect -150 -450 -41 -445
+rect 530 -80 587 -75
+rect 530 -123 639 -118
+rect 530 -189 587 -184
+rect 530 -232 639 -227
+rect 530 -298 587 -293
+rect 530 -341 639 -336
+rect 530 -407 587 -402
+rect 530 -450 639 -445
+rect 266 -383 464 -378
+use complete CLA0
+timestamp 1731688723
+transform 1 0 0 0 1 0
+box -132 -477 380 8
+use complete CLA1
+timestamp 1731688723
+transform 1 0 680 0 1 0
+box -132 -477 380 8
+use carry_gate GATE
+timestamp 1764633600
+transform 1 0 420 0 1 -470
+box 0 0 79 110
+<< labels >>
+rlabel metal3 -149 -78 -149 -78 3 A_0
+rlabel metal3 -149 -121 -149 -121 3 B_0
+rlabel metal3 -149 -187 -149 -187 3 A_1
+rlabel metal3 -149 -230 -149 -230 3 B_1
+rlabel metal3 -149 -296 -149 -296 3 A_2
+rlabel metal3 -149 -339 -149 -339 3 B_2
+rlabel metal3 -149 -405 -149 -405 3 A_3
+rlabel metal3 -149 -448 -149 -448 3 B_3
+rlabel metal1 395 -2 395 -2 3 S0
+rlabel metal1 395 -46 395 -46 3 S1
+rlabel metal1 395 -130 395 -130 3 S2
+rlabel metal1 395 -239 395 -239 3 S3
+rlabel metal1 395 -348 395 -348 3 Cout_lo
+rlabel metal1 -149 -45 -149 -45 3 Cin
+rlabel metal3 531 -78 531 -78 3 A_4
+rlabel metal3 531 -121 531 -121 3 B_4
+rlabel metal3 531 -187 531 -187 3 A_5
+rlabel metal3 531 -230 531 -230 3 B_5
+rlabel metal3 531 -296 531 -296 3 A_6
+rlabel metal3 531 -339 531 -339 3 B_6
+rlabel metal3 531 -405 531 -405 3 A_7
+rlabel metal3 531 -448 531 -448 3 B_7
+rlabel metal1 1075 -2 1075 -2 3 S4
+rlabel metal1 1075 -46 1075 -46 3 S5
+rlabel metal1 1075 -130 1075 -130 3 S6
+rlabel metal1 1075 -239 1075 -239 3 S7
+rlabel metal1 1075 -348 1075 -348 3 Cout
+rlabel metal1 152 23 152 23 3 clk
+rlabel metal1 192 -497 192 -497 3 gnd
+rlabel metal2 -139 -512 -139 -512 3 VDD
+rlabel metal3 300 -381 300 -381 1 C4_lo
+rlabel metal2 502 -200 502 -200 1 Cin_hi
+rlabel metal1 397 -430 397 -430 3 SIMD_MODE
+<< end >>
