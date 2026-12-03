@@ -1,0 +1,38 @@
+* Part-I Q11 : average dynamic power at fclk and PDP (POST-LAYOUT)
+* window 1 : 10 cycles, A=1111 B=0000 Cin toggling (worst-case vector, all sums toggle)
+* window 2 : 10 cycles of pseudo-random vectors
+* Tclk = 1000.00 ps  ->  fclk = 1.0000 GHz
+*   formula: fmax = 1/(tpd,max + tsetup + thold) = 1/(653.8 + 67.43 + 0.0) ps = 1.3865 GHz
+.include TSMC_180nm.txt
+.include CLA4_full_postlayout.sub
+.param SUPPLY=1.8
+.param TCLK=1000.000p
+.global gnd vdd
+Vdd vdd gnd 'SUPPLY'
+XCLA A0 A1 A2 A3 B0 B1 B2 B3 Cin clk S0 S1 S2 S3 Cout C0 s_0 s_1 s_2 s_3 C4 CLA4_FULL_PL
+Vclk clk gnd PULSE(0 'SUPPLY' 1000.0p 30p 30p {TCLK/2-30p} {TCLK})
+VA0 A0 gnd PWL(0 1.8 14500.00p 1.8 14530.00p 0.0 16500.00p 0.0 16530.00p 1.8 17500.00p 1.8 17530.00p 0.0 19500.00p 0.0 19530.00p 1.8 20500.00p 1.8 20530.00p 0.0)
+VA1 A1 gnd PWL(0 1.8 12500.00p 1.8 12530.00p 0.0 15500.00p 0.0 15530.00p 1.8 18500.00p 1.8 18530.00p 0.0 19500.00p 0.0 19530.00p 1.8 21500.00p 1.8 21530.00p 0.0)
+VA2 A2 gnd PWL(0 1.8 13500.00p 1.8 13530.00p 0.0 14500.00p 0.0 14530.00p 1.8 17500.00p 1.8 17530.00p 0.0 20500.00p 0.0 20530.00p 1.8 21500.00p 1.8 21530.00p 0.0)
+VA3 A3 gnd PWL(0 1.8 12500.00p 1.8 12530.00p 0.0 13500.00p 0.0 13530.00p 1.8 15500.00p 1.8 15530.00p 0.0 16500.00p 0.0 16530.00p 1.8 17500.00p 1.8 17530.00p 0.0 18500.00p 0.0 18530.00p 1.8 19500.00p 1.8 19530.00p 0.0 20500.00p 0.0 20530.00p 1.8 21500.00p 1.8 21530.00p 0.0)
+VB0 B0 gnd PWL(0 0.0 13500.00p 0.0 13530.00p 1.8 15500.00p 1.8 15530.00p 0.0 16500.00p 0.0 16530.00p 1.8 18500.00p 1.8 18530.00p 0.0 20500.00p 0.0 20530.00p 1.8 22500.00p 1.8 22530.00p 0.0)
+VB1 B1 gnd PWL(0 0.0 12500.00p 0.0 12530.00p 1.8 16500.00p 1.8 16530.00p 0.0 20500.00p 0.0 20530.00p 1.8 22500.00p 1.8 22530.00p 0.0)
+VB2 B2 gnd PWL(0 0.0 13500.00p 0.0 13530.00p 1.8 14500.00p 1.8 14530.00p 0.0 15500.00p 0.0 15530.00p 1.8 16500.00p 1.8 16530.00p 0.0 17500.00p 0.0 17530.00p 1.8 18500.00p 1.8 18530.00p 0.0 19500.00p 0.0 19530.00p 1.8 20500.00p 1.8 20530.00p 0.0 21500.00p 0.0 21530.00p 1.8 22500.00p 1.8 22530.00p 0.0)
+VB3 B3 gnd PWL(0 0.0 12500.00p 0.0 12530.00p 1.8 13500.00p 1.8 13530.00p 0.0 17500.00p 0.0 17530.00p 1.8 19500.00p 1.8 19530.00p 0.0 20500.00p 0.0 20530.00p 1.8 22500.00p 1.8 22530.00p 0.0)
+VCin Cin gnd PWL(0 0.0 1500.00p 0.0 1530.00p 1.8 2500.00p 1.8 2530.00p 0.0 3500.00p 0.0 3530.00p 1.8 4500.00p 1.8 4530.00p 0.0 5500.00p 0.0 5530.00p 1.8 6500.00p 1.8 6530.00p 0.0 7500.00p 0.0 7530.00p 1.8 8500.00p 1.8 8530.00p 0.0 9500.00p 0.0 9530.00p 1.8 10500.00p 1.8 10530.00p 0.0 11500.00p 0.0 11530.00p 1.8 13500.00p 1.8 13530.00p 0.0 14500.00p 0.0 14530.00p 1.8 15500.00p 1.8 15530.00p 0.0 17500.00p 0.0 17530.00p 1.8 19500.00p 1.8 19530.00p 0.0 20500.00p 0.0 20530.00p 1.8 22500.00p 1.8 22530.00p 0.0)
+.tran 0.5p 24500.0p
+.meas tran iavg_tog AVG i(Vdd) FROM=3000.00p TO=13000.00p
+.meas tran iavg_rnd AVG i(Vdd) FROM=13000.00p TO=23000.00p
+.meas tran pavg_tog param='-SUPPLY*iavg_tog'
+.meas tran pavg_rnd param='-SUPPLY*iavg_rnd'
+.meas tran pdp_tog param='pavg_tog*653.8e-12'
+.meas tran pdp_rnd param='pavg_rnd*653.8e-12'
+.control
+set color0=white
+set color1=black
+set xbrushwidth=2
+run
+plot -i(Vdd)*1000 xlimit 3000p 23000p
+wrdata q11_T1000.dat v(clk) i(Vdd) v(S3) v(Cout) v(S0) v(S1) v(S2)
+.endc
+.end
